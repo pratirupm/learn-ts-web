@@ -115,7 +115,7 @@ samp {
 	mask-image: none;
 }
 
-/* Keep Python indentation intact on phones. The block scrolls, not the page. */
+/* Keep code indentation intact on phones. The block scrolls, not the page. */
 @media (max-width: 640px) {
 	.expressive-code pre,
 	.sl-markdown-content pre {

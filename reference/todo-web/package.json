@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "bun run --parallel dev:server css:watch",
     "dev:server": "bun --hot src/main.ts",
-    "start": "bun src/main.ts",
+    "start": "bun run css:build && bun src/main.ts",
     "css:build": "bun x @tailwindcss/cli -i src/styles/app.css -o src/static/app.css --minify",
     "css:watch": "bun x @tailwindcss/cli -i src/styles/app.css -o src/static/app.css --watch",
     "db:generate": "drizzle-kit generate",
@@ -19,7 +19,8 @@
     "test:coverage": "bun test --coverage",
     "audit": "bun audit --ignore=GHSA-67mh-4wv8-2f99",
     "check": "bun run typecheck && bun run lint && bun run css:build && bun run coverage && bun run audit",
-    "coverage": "bun scripts/coverage.ts"
+    "coverage": "bun scripts/coverage.ts",
+    "start:prod": "bun src/main.ts"
   },
   "dependencies": {
     "@hono/bun": "1.0.1",

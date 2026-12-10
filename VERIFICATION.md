@@ -44,7 +44,7 @@ All concept occurrences are introduced by their page (11 pages).
 3 pages, 1137 prose words, 0 outside 300–2,000.
 
 $ bun run build
-4 page(s) built in 1.19s
+4 page(s) built in 1.28s
 
 $ bun run links
 All 64 internal links resolve.

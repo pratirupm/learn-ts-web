@@ -44,6 +44,7 @@ test('a read-only token can read but not write', async () => {
     headers: { authorization: `Bearer ${raw}` },
   });
   expect(list.status).toBe(200);
+  expect(list.headers.get('set-cookie')).toBeNull();
   expect(await list.json()).toEqual([]);
 
   const created = await context.client.postJson('/api/v1/tasks', { title: 'API task' }, raw);

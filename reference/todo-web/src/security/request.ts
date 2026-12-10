@@ -14,6 +14,10 @@ export function requestId(): MiddlewareHandler<AppEnv> {
 
 export function csrf(): MiddlewareHandler<AppEnv> {
   return async (c, next) => {
+    if (c.req.path.startsWith('/api')) {
+      await next();
+      return;
+    }
     const settings = c.get('settings');
     const existing = getCookie(c, 'csrf');
     const valid = verifyCsrfToken(existing, settings.secretKey);

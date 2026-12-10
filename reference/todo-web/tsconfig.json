@@ -20,5 +20,5 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["src", "tests", "components", "drizzle.config.ts"]
+  "include": ["src", "tests", "components", "scripts", "drizzle.config.ts"]
 }

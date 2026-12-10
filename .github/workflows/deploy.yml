@@ -47,6 +47,10 @@ jobs:
         run: bun scripts/worker-export-check.ts
         working-directory: reference/todo-web
 
+      - name: Check cluster and shared SQLite
+        run: bun scripts/cluster-check.ts
+        working-directory: reference/todo-web
+
       - name: Check book
         run: bun run check
 

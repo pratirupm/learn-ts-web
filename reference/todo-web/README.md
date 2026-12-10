@@ -19,6 +19,7 @@ $ bun run db:generate # generate a Drizzle migration after a schema change
 $ bun run db:migrate  # apply migrations
 $ bun scripts/migrate-check.ts
 $ bun scripts/worker-export-check.ts
+$ bun scripts/cluster-check.ts
 ```
 
 ## Shape

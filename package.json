@@ -19,7 +19,8 @@
     "checkpoints": "bun scripts/checkpoints.ts",
     "check": "astro check && bun run lint && bun run source-checkpoints && bun run verify && bun run checkpoints && bun run concepts && bun run stats --strict",
     "app:check": "cd reference/todo-web && bun install --frozen-lockfile && bun run check",
-    "app:migrate-check": "bun reference/todo-web/scripts/migrate-check.ts"
+    "app:migrate-check": "bun reference/todo-web/scripts/migrate-check.ts",
+    "app:cluster-check": "bun reference/todo-web/scripts/cluster-check.ts"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.1",

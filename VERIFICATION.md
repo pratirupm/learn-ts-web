@@ -35,6 +35,9 @@ migrations ok: 6 tables, 5 indexes, 1 applied
 $ cd reference/todo-web && bun scripts/worker-export-check.ts
 worker export ok: 10000 tasks, 752789 JSON bytes, 51184 gzip bytes
 
+$ bun run app:cluster-check
+cluster ok: two worker pids, shared SQLite task visible
+
 $ bun run check
 3 pages checked: 0 error(s), 0 warning(s).
 0 source snapshot(s), 0 problem(s).

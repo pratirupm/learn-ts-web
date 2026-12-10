@@ -39,3 +39,5 @@ jobs:
         run: bun scripts/migrate-check.ts
       - name: Worker export
         run: bun scripts/worker-export-check.ts
+      - name: Cluster and shared SQLite
+        run: bun scripts/cluster-check.ts

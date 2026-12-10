@@ -4,9 +4,9 @@
  *
  * A marker sits directly above a fenced block:
  *
- *   <!-- verify: src/domain.rs -->
- *   <!-- verify: auth:src/auth.rs -->
- *   ```rust title="src/domain.rs"
+ *   <!-- verify: src/domain/models.ts -->
+ *   <!-- verify: src/web/routes.tsx -->
+ *   ```ts title="src/domain/models.ts"
  *   ...
  *   ```
  *

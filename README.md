@@ -55,6 +55,7 @@ $ bun run checkpoints        # behavior snapshots: fail on previous, pass on own
 $ bun run check              # Astro check, lint, snapshots, verify, behavior, concepts, stats
 $ bun run app:check          # format, types, tests, coverage, audit
 $ bun run app:migrate-check  # apply migrations twice to a temp database
+$ bun run app:cluster-check # two Bun workers, one port, shared SQLite
 $ bun run build              # production site
 $ bun run links              # internal links in the built site
 ```

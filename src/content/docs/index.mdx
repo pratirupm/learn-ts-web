@@ -1,0 +1,58 @@
+---
+title: Bun + TypeScript Web with Tests
+description: Build a server-rendered todo app with Bun, Hono, Drizzle, and SQLite, one failing test at a time.
+template: splash
+hero:
+  tagline: Learn Bun and TypeScript by building a real web app, one failing test at a time — for developers who already know another language.
+  actions:
+    - text: Start here
+      link: /learn-ts-web/start/how-this-book-works/
+      icon: right-arrow
+    - text: The reference app
+      link: /learn-ts-web/start/the-reference-app/
+      variant: minimal
+---
+
+<section class="home-cards" aria-label="What the book covers">
+	<article aria-labelledby="card-typescript">
+		<h2 id="card-typescript">TypeScript from zero</h2>
+		<p>Values, functions, collections, classes, types, tests, iterators,
+		async, modules, decorators, the Bun toolkit, and workers — taught for
+		someone who already programs in another language.</p>
+	</article>
+	<article aria-labelledby="card-web">
+		<h2 id="card-web">A real web app</h2>
+		<p>Hono, server-rendered JSX, Zod, Drizzle, SQLite, forms, redirects,
+		cookies, and a server that keeps running. No client framework and no
+		JavaScript required for the core flows.</p>
+	</article>
+	<article aria-labelledby="card-auth">
+		<h2 id="card-auth">Accounts and security</h2>
+		<p>Argon2id passwords, hashed sessions, CSRF, per-user authorization,
+		scoped bearer tokens, security headers, and the tests that prove each
+		one.</p>
+	</article>
+	<article aria-labelledby="card-evidence">
+		<h2 id="card-evidence">Evidence, not vibes</h2>
+		<p>The app is built test first. Every quoted code block is checked
+		against a page snapshot, and every behavior step has a test that fails
+		on the previous state.</p>
+	</article>
+</section>
+
+## The path
+
+The book is being built in public. Parts 1–7 build one app: TypeScript, a
+server-rendered MPA, accounts, security, and a JSON API. Part 8 runs it for
+real, and one chapter shows how to use every CPU core with Bun processes and
+workers.
+
+The finished app is a private todo list: sign up, log in, add tasks, tick them
+off, edit, filter, and delete. Passwords are hashed, sessions are server-side,
+reset links are single-use, and one user cannot touch another user's tasks. It
+works with JavaScript disabled, exposes the same tasks through a bearer-token
+API, and runs in a Bun container behind Caddy with backups and a CI/CD
+pipeline.
+
+[How this book works](/learn-ts-web/start/how-this-book-works/) ·
+[the reference app](/learn-ts-web/start/the-reference-app/)

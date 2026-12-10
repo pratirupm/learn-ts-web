@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+*.db
+*.db-wal
+*.db-shm
+coverage/
+.env
+.env.*
+!.env.example
+reference/todo-web/node_modules/
+reference/todo-web/coverage/
+reference/todo-web/src/static/app.css
+reference/todo-web/*.db
+reference/todo-web/*.db-wal
+reference/todo-web/*.db-shm
+.playwright-mcp/

@@ -1,0 +1,313 @@
+/* 0xProto is the whole book: prose, headings, navigation, and code. */
+:root {
+	--sl-font: '0xProto', ui-monospace, 'Cascadia Code', 'Source Code Pro', monospace;
+	--sl-font-mono: '0xProto', ui-monospace, 'Cascadia Code', 'Source Code Pro', monospace;
+
+	/* Mono runs wide. Keep the measure near 70 characters. */
+	--sl-content-width: 46rem;
+	--sl-text-base: 1.0625rem;
+	--sl-text-code: 0.9375rem;
+	--sl-line-height: 1.72;
+	--sl-line-height-headings: 1.18;
+
+	/* A cool blue accent: the Bun and TypeScript web book. */
+	--sl-color-accent-low: hsl(221, 55%, 20%);
+	--sl-color-accent: hsl(221, 85%, 65%);
+	--sl-color-accent-high: hsl(221, 90%, 88%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(221, 80%, 92%);
+	--sl-color-accent: hsl(221, 80%, 35%);
+	--sl-color-accent-high: hsl(221, 80%, 22%);
+}
+
+body {
+	letter-spacing: -0.006em;
+}
+
+/* Beginners should see ->, =>, and != exactly as typed. */
+code,
+pre,
+kbd,
+samp {
+	font-variant-ligatures: none;
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4) {
+	letter-spacing: -0.02em;
+}
+
+.sl-markdown-content :is(p, li) {
+	max-width: 68ch;
+}
+
+.sl-markdown-content table {
+	font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 0.35rem;
+}
+
+::selection {
+	background: var(--sl-color-accent);
+	color: var(--sl-color-bg);
+}
+
+/* Terminal blocks: a calmer shell, with readable command and status lines. */
+:root {
+	--console-command: hsl(221, 85%, 72%);
+	--console-error: #ff8a80;
+	--console-warning: #ffd479;
+	--console-success: #8be9a8;
+}
+
+:root[data-theme='light'] {
+	--console-command: hsl(221, 80%, 30%);
+	--console-error: #b42318;
+	--console-warning: #8a5a00;
+	--console-success: #1f6f43;
+}
+
+.expressive-code .frame.is-terminal pre {
+	background: #10151f;
+}
+
+:root[data-theme='light'] .expressive-code .frame.is-terminal pre {
+	background: #f4f7ff;
+}
+
+.expressive-code .frame.is-terminal .ec-line.console-command {
+	background: color-mix(in srgb, var(--console-command) 8%, transparent);
+}
+
+.expressive-code .frame.is-terminal .ec-line .code span {
+	transition: color 120ms ease;
+}
+
+.expressive-code .frame.is-terminal .ec-line.console-command .code > span:first-child {
+	color: var(--console-command) !important;
+}
+
+.expressive-code .frame.is-terminal .ec-line.console-error .code span {
+	color: var(--console-error) !important;
+}
+
+.expressive-code .frame.is-terminal .ec-line.console-warning .code span {
+	color: var(--console-warning) !important;
+}
+
+.expressive-code .frame.is-terminal .ec-line.console-success .code span {
+	color: var(--console-success) !important;
+}
+
+/* The terminal window dots, in their usual traffic-light colors. */
+.expressive-code .frame.is-terminal .header::before {
+	background:
+		radial-gradient(circle at 0.28rem 50%, #ff5f57 0 0.26rem, transparent 0.27rem),
+		radial-gradient(circle at 1.05rem 50%, #febc2e 0 0.26rem, transparent 0.27rem),
+		radial-gradient(circle at 1.82rem 50%, #28c840 0 0.26rem, transparent 0.27rem);
+	opacity: 1;
+	-webkit-mask-image: none;
+	mask-image: none;
+}
+
+/* Keep Python indentation intact on phones. The block scrolls, not the page. */
+@media (max-width: 640px) {
+	.expressive-code pre,
+	.sl-markdown-content pre {
+		white-space: pre;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+	.expressive-code .ec-line {
+		white-space: pre;
+	}
+}
+
+/* Dark-mode small text and code chips need more contrast than Starlight stock. */
+:root[data-theme='dark'] {
+	--sl-color-gray-3: #b8bcc6;
+	--sl-color-gray-4: #a3a8b4;
+}
+
+:root[data-theme='dark'] .sl-markdown-content code:not(pre code) {
+	background: #3b3f49;
+	color: #eef0f5;
+}
+
+:root[data-theme='dark'] .expressive-code .ec-line.console-error .code span {
+	color: #ffb3ad !important;
+}
+
+/* The menu toggle is a header icon, not a floating white badge. */
+.sl-menu-button,
+.sl-menu-button:has(~ :popover-open) {
+	background-color: transparent;
+	box-shadow: none;
+	color: var(--sl-color-gray-1);
+	font-size: var(--sl-text-xl);
+}
+
+/* Comfortable touch targets on phones. */
+@media (max-width: 640px) {
+	header button,
+	header a[role='button'],
+	.sl-link-button {
+		min-width: 44px;
+		min-height: 44px;
+	}
+
+	#starlight__sidebar a,
+	.right-sidebar a,
+	.pagefind-ui__result-link {
+		min-height: 44px;
+		display: flex;
+		align-items: center;
+	}
+}
+
+/* Code focus must meet 3:1 against both code backgrounds. */
+:root {
+	--ec-focusBrd: var(--sl-color-accent-high);
+}
+
+:root[data-theme='dark'] {
+	--ec-focusBrd: #7be0d8;
+}
+
+.expressive-code pre:focus-visible,
+.sl-markdown-content pre:focus-visible {
+	outline: 3px solid var(--ec-focusBrd);
+	outline-offset: 2px;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+	summary,
+	.expressive-code button,
+	.sl-anchor-link {
+		min-height: 44px;
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+	}
+}
+
+:root[data-theme='dark'] {
+	--sl-color-gray-2: #c9ccd4;
+	--sl-color-gray-3: #c9ccd4;
+}
+
+:root[data-theme='dark'] .expressive-code .ec-line.console-error .code span {
+	color: #ffc2bd !important;
+}
+
+/* Landing cards: real headings, one accent, no pastel icon tiles. */
+.home-cards {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	margin: 2rem 0;
+}
+
+.home-cards article {
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+	padding: 1.25rem 1.4rem;
+	background: var(--sl-color-bg-nav);
+}
+
+.home-cards h2 {
+	font-size: var(--sl-text-lg);
+	margin: 0 0 0.5rem;
+}
+
+.home-cards p {
+	margin: 0;
+	font-size: var(--sl-text-sm);
+}
+
+@media (max-width: 640px) {
+	.home-cards {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Screenshots are framed evidence, not a white slab in dark mode. */
+.book-shot {
+	margin: 1.75rem 0;
+}
+
+.book-shot img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin-inline: auto;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+	background: var(--sl-color-bg-nav);
+}
+
+.book-shot figcaption {
+	margin-top: 0.55rem;
+	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-sm);
+	text-align: center;
+}
+
+.book-shot--phone img {
+	max-width: min(24rem, 100%);
+}
+
+@media (max-width: 640px) {
+	header .site-title {
+		font-size: 0.9rem;
+	}
+}
+
+/* Tablet controls keep a 44px target, not only at phone width. */
+@media (max-width: 900px) {
+	:root {
+		/* Starlight centers the menu toggle from this size, so grow both together. */
+		--sl-menu-button-size: 2.75rem;
+	}
+
+	.sl-search-button,
+	button[data-open-modal],
+	#starlight__sidebar summary,
+	#starlight__sidebar a {
+		min-width: 44px;
+		min-height: 44px;
+	}
+}
+
+/* The copy control should be as wide as it is tall. */
+.expressive-code .copy button {
+	min-width: 2.75rem;
+}
+
+/* The mobile search close control is the only visible exit. */
+dialog[aria-label="Search"] button[data-close-modal],
+dialog[aria-label="Search"] .pagefind-ui__search-clear {
+	color: var(--sl-color-text);
+}
+
+.expressive-code pre:focus-visible {
+	outline: 3px solid var(--sl-color-accent-high);
+	outline-offset: 2px;
+}

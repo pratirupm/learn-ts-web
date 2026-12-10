@@ -1,0 +1,41 @@
+name: App checks
+
+on:
+  push:
+    paths:
+      - "reference/todo-web/**"
+      - ".github/workflows/app-checks.yml"
+  pull_request:
+    paths:
+      - "reference/todo-web/**"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: reference/todo-web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Install
+        run: bun install --frozen-lockfile
+      - name: Types
+        run: bun run typecheck
+      - name: Lint
+        run: bun run lint
+      - name: CSS
+        run: bun run css:build
+      - name: Tests and coverage
+        run: bun run coverage
+      - name: Audit
+        run: bun run audit
+      - name: Migrations
+        run: bun scripts/migrate-check.ts
+      - name: Worker export
+        run: bun scripts/worker-export-check.ts

@@ -1,0 +1,37 @@
+// Installed by shadcnui-hono-jsx for the shadcn/ui preset b0; `shadcnui-hono-jsx apply` rewrites this file.
+// upstream: shadcn/ui base-nova/label (https://ui.shadcn.com/r/styles/base-nova/label.json)
+// upstream-revision: sha256:0c8c72d16df2e090ca419abf4f8378c6cf77fb67c8ac67d424997ae1199342b0; shadcn-ui/ui@98a1fe67b439324ddc857f47fbdce056600a4329
+// mode: generated
+// Derived from shadcn/ui. Copyright (c) 2023 shadcn.
+// Original additions and modifications: Copyright (c) 2026 supermomonga.
+// SPDX-License-Identifier: MIT
+// Full license: LICENSE-shadcnui-hono-jsx.txt at the project root.
+
+import { cn } from "cn"
+import type { JSX } from "hono/jsx"
+
+/** Props of the intrinsic element `T`, following Hono JSX conventions (`class`, no `render`/`asChild`). */
+type ComponentProps<
+  T extends keyof JSX.IntrinsicElements,
+  Render = never,
+> = JSX.IntrinsicElements[T] & {
+  class?: string | undefined
+  className?: never
+  render?: Render
+  asChild?: never
+}
+
+function Label({ class: className, ...props }: ComponentProps<"label">) {
+  return (
+    <label
+      data-slot="label"
+      class={cn(
+        "flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Label }

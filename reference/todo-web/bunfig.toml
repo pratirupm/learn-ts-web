@@ -1,0 +1,12 @@
+[test]
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = [
+  "components/ui/**",
+  "tests/**",
+  "styles/**",
+  "src/main.ts",
+  "src/cluster.ts",
+  "src/db/migrate.ts",
+  "src/worker-export.ts",
+  "drizzle.config.ts",
+]

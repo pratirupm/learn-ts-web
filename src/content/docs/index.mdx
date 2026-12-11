@@ -6,7 +6,7 @@ hero:
   tagline: Learn Bun and TypeScript by building a real web app, one failing test at a time — for developers who already know another language.
   actions:
     - text: Start here
-      link: /learn-ts-web/start/how-this-book-works/
+      link: /learn-ts-web/start/who-this-is-for/
       icon: right-arrow
     - text: The reference app
       link: /learn-ts-web/start/the-reference-app/
@@ -35,17 +35,28 @@ hero:
 	<article aria-labelledby="card-evidence">
 		<h2 id="card-evidence">Evidence, not vibes</h2>
 		<p>The app is built test first. Every quoted code block is checked
-		against a page snapshot, and every behavior step has a test that fails
-		on the previous state.</p>
+		against its page snapshot, and selected behavior steps have a snapshot
+		that fails on the previous state.</p>
 	</article>
 </section>
 
 ## The path
 
-The book is being built in public. Parts 1–7 build one app: TypeScript, a
+The book is 44 chapters in eight parts. Parts 1–7 build one app: TypeScript, a
 server-rendered MPA, accounts, security, and a JSON API. Part 8 runs it for
 real, and one chapter shows how to use every CPU core with Bun processes and
 workers.
+
+| Part | Chapters | Begin |
+|---|---:|---|
+| 1 — First TypeScript | 11 | [A program you can run](/learn-ts-web/part-1/a-program-you-can-run/) |
+| 2 — The app’s core | 4 | [The first app test](/learn-ts-web/part-2/the-first-app-test/) |
+| 3 — The MPA | 5 | [A server that answers](/learn-ts-web/part-3/a-server-that-answers/) |
+| 4 — The whole loop | 3 | [Read, toggle, delete](/learn-ts-web/part-4/read-toggle-delete/) |
+| 5 — Accounts | 6 | [A task belongs to a user](/learn-ts-web/part-5/accounts-and-the-schema/) |
+| 6 — Security | 3 | [API keys and permissions](/learn-ts-web/part-6/api-keys-and-permissions/) |
+| 7 — The API | 3 | [JSON from the same services](/learn-ts-web/part-7/json-from-the-same-services/) |
+| 8 — Production | 9 | [Production logs](/learn-ts-web/part-8/production-logs/) |
 
 The finished app is a private todo list: sign up, log in, add tasks, tick them
 off, edit, filter, and delete. Passwords are hashed, sessions are server-side,
@@ -54,5 +65,6 @@ works with JavaScript disabled, exposes the same tasks through a bearer-token
 API, and runs in a Bun container behind Caddy with backups and a CI/CD
 pipeline.
 
-[How this book works](/learn-ts-web/start/how-this-book-works/) ·
+[Who this is for](/learn-ts-web/start/who-this-is-for/) ·
+[how this book works](/learn-ts-web/start/how-this-book-works/) ·
 [the reference app](/learn-ts-web/start/the-reference-app/)

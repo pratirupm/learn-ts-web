@@ -23,9 +23,13 @@ versions live in the two lockfiles.
 | Astro | 7.5.0 |
 | Starlight | 0.43.2 |
 
-## Milestone 2 results
+## Final results
 
 ```console
+$ bun run primer:check
+18 pass
+0 fail
+
 $ bun run app:check
 47 pass
 0 fail
@@ -59,18 +63,18 @@ backup contains 1 task
 restored database contains 1 task
 
 $ bun run check
-3 pages checked: 0 error(s), 0 warning(s).
-1 source snapshot(s), 0 problem(s).
-1 code block(s) checked: 0 problem(s).
-1 behavior snapshot(s), 0 failure(s).
+68 pages checked: 0 error(s), 0 warning(s).
+32 source snapshot(s), 0 problem(s).
+63 code block(s) checked: 0 problem(s).
+2 behavior snapshot(s), 0 failure(s).
 All concept occurrences are introduced by their page (11 pages).
-3 pages, 1248 prose words, 0 outside 300–2,000.
+68 pages, 22866 prose words, 0 outside 300–2,000.
 
 $ bun run build
-4 page(s) built in 1.20s
+69 page(s) built in 1.49s
 
 $ bun run links
-All 70 internal links resolve.
+All 5706 internal links resolve.
 ```
 
 ## Compatibility notes

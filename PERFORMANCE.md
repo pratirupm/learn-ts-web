@@ -20,7 +20,7 @@ not guesses.
   local measurement, not a promise; the single writer still serializes commits.
 - **App tests.** 47 tests finished in about 0.7 seconds on the development
   machine.
-- **Book build.** The three-page shell built in about 1.2 seconds.
+- **Book build.** The 69-page site build finished in about 1.5 seconds.
 
 ## Budgets
 

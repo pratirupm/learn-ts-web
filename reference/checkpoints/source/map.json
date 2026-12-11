@@ -1,4 +1,128 @@
 {
+  "part-2/a-store-you-can-test": {
+    "snapshot": "part-2/a-store-you-can-test",
+    "checkpoint": null
+  },
+  "part-2/a-task-is-data": {
+    "snapshot": "part-2/a-task-is-data",
+    "checkpoint": null
+  },
+  "part-2/the-first-app-test": {
+    "snapshot": "part-2/the-first-app-test",
+    "checkpoint": null
+  },
+  "part-2/the-shape-of-the-app": {
+    "snapshot": "part-2/the-shape-of-the-app",
+    "checkpoint": null
+  },
+  "part-3/a-server-rendered-design-system": {
+    "snapshot": "part-3/a-server-rendered-design-system",
+    "checkpoint": null
+  },
+  "part-3/a-server-that-answers": {
+    "snapshot": "part-3/a-server-that-answers",
+    "checkpoint": null
+  },
+  "part-3/errors-become-responses": {
+    "snapshot": "part-3/errors-become-responses",
+    "checkpoint": null
+  },
+  "part-3/forms-and-redirects": {
+    "snapshot": "part-3/forms-and-redirects",
+    "checkpoint": null
+  },
+  "part-3/html-from-typescript": {
+    "snapshot": "part-3/html-from-typescript",
+    "checkpoint": null
+  },
+  "part-4/filters-and-editing": {
+    "snapshot": "part-4/filters-and-editing",
+    "checkpoint": null
+  },
+  "part-4/read-toggle-delete": {
+    "snapshot": "part-4/read-toggle-delete",
+    "checkpoint": null
+  },
+  "part-5/accounts-and-the-schema": {
+    "snapshot": "part-5/accounts-and-the-schema",
+    "checkpoint": null
+  },
+  "part-5/csrf-and-form-intent": {
+    "snapshot": "part-5/csrf-and-form-intent",
+    "checkpoint": null
+  },
+  "part-5/password-reset": {
+    "snapshot": "part-5/password-reset",
+    "checkpoint": null
+  },
+  "part-5/passwords-and-signup": {
+    "snapshot": "part-5/passwords-and-signup",
+    "checkpoint": null
+  },
+  "part-5/sessions-and-login": {
+    "snapshot": "part-5/sessions-and-login",
+    "checkpoint": null
+  },
+  "part-5/your-todos": {
+    "snapshot": "part-5/your-todos",
+    "checkpoint": null
+  },
+  "part-6/api-keys-and-permissions": {
+    "snapshot": "part-6/api-keys-and-permissions",
+    "checkpoint": null
+  },
+  "part-6/hardening-the-browser-edge": {
+    "snapshot": "part-6/hardening-the-browser-edge",
+    "checkpoint": null
+  },
+  "part-7/json-from-the-same-services": {
+    "snapshot": "part-7/json-from-the-same-services",
+    "checkpoint": null
+  },
+  "part-7/two-interfaces-one-app": {
+    "snapshot": "part-7/two-interfaces-one-app",
+    "checkpoint": null
+  },
+  "part-7/writes-and-status-codes": {
+    "snapshot": "part-7/writes-and-status-codes",
+    "checkpoint": null
+  },
+  "part-8/back-up-and-restore": {
+    "snapshot": "part-8/back-up-and-restore",
+    "checkpoint": null
+  },
+  "part-8/build-a-bun-image": {
+    "snapshot": "part-8/build-a-bun-image",
+    "checkpoint": null
+  },
+  "part-8/check-every-push": {
+    "snapshot": "part-8/check-every-push",
+    "checkpoint": null
+  },
+  "part-8/compose-the-stack": {
+    "snapshot": "part-8/compose-the-stack",
+    "checkpoint": null
+  },
+  "part-8/deploy-to-a-linux-host": {
+    "snapshot": "part-8/deploy-to-a-linux-host",
+    "checkpoint": null
+  },
+  "part-8/migrate-the-deployed-database": {
+    "snapshot": "part-8/migrate-the-deployed-database",
+    "checkpoint": null
+  },
+  "part-8/production-logs": {
+    "snapshot": "part-8/production-logs",
+    "checkpoint": null
+  },
+  "part-8/publish-and-deploy-on-every-tag": {
+    "snapshot": "part-8/publish-and-deploy-on-every-tag",
+    "checkpoint": null
+  },
+  "part-8/use-every-core": {
+    "snapshot": "part-8/use-every-core",
+    "checkpoint": null
+  },
   "start/the-reference-app": {
     "snapshot": "start/the-reference-app",
     "checkpoint": null

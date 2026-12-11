@@ -32,17 +32,17 @@ const concepts: Concept[] = [
 	{ name: 'dependency', pattern: /\bdependenc(?:y|ies)\b/gi, introduced: 'part-1/a-program-you-can-run' },
 	{ name: 'test', pattern: /\btests?\b/gi, introduced: 'part-1/a-program-you-can-run' },
 	{ name: 'lockfile', pattern: /\blockfiles?\b/gi, introduced: 'part-1/a-program-you-can-run' },
-	{ name: 'type annotation', pattern: /\btype annotations?\b/gi, introduced: 'part-1/values-and-functions' },
+	{ name: 'type annotation', pattern: /\btype annotations?\b/gi, introduced: 'part-1/a-program-you-can-run' },
 	{ name: 'inference', pattern: /\binference\b/gi, introduced: 'part-1/values-and-functions' },
 	{ name: 'union', pattern: /\bunions?\b/gi, introduced: 'part-1/values-and-functions' },
 	{ name: 'interface', pattern: /\binterfaces?\b/gi, introduced: 'part-1/classes-and-data' },
 	{ name: 'generic', pattern: /\bgenerics?\b/gi, introduced: 'part-1/classes-and-data' },
-	{ name: 'error', pattern: /\berrors?\b/gi, introduced: 'part-1/tests-and-errors' },
+	{ name: 'error', pattern: /\berrors?\b/gi, introduced: 'part-1/a-program-you-can-run' },
 	{ name: 'iterator', pattern: /\biterators?\b/gi, introduced: 'part-1/iterators-and-generators' },
 	{ name: 'generator', pattern: /\bgenerators?\b/gi, introduced: 'part-1/iterators-and-generators' },
 	{ name: 'promise', pattern: /\bpromises?\b/gi, introduced: 'part-1/async-and-await' },
 	{ name: 'async', pattern: /\basync\b/gi, introduced: 'part-1/async-and-await' },
-	{ name: 'module', pattern: /\bmodules?\b/gi, introduced: 'part-1/modules-and-packages' },
+	{ name: 'module', pattern: /\bmodules?\b/gi, introduced: 'part-1/a-program-you-can-run' },
 ];
 
 const sources = new Map<string, string[]>();

@@ -4,29 +4,25 @@ One Bun todo app, built one failing test at a time. It starts as a single-user
 list and grows into an authenticated app with a server-rendered MPA, a
 bearer-token JSON API, database migrations, and a production deployment.
 
-The book is being written at <https://pratirupm.github.io/learn-ts-web/>. It is
-planned as 44 chapters in eight parts: TypeScript from zero, the app core, the
+The book is written for <https://pratirupm.github.io/learn-ts-web/>. It is
+44 chapters in eight parts: TypeScript from zero, the app core, the
 MPA, the full todo loop, accounts, security, the API, and production.
 
 ## Status
 
-Milestones 1 and 2 are in place:
+The book is written:
 
-- the Astro/Starlight book shell;
-- the Bun + Hono + Drizzle + SQLite reference app;
-- custom Argon2id accounts, hashed sessions, CSRF, password reset, and scoped
-  bearer tokens;
-- Tailwind and vendored shadcn-style Hono JSX components;
-- edit and delete-confirmation pages, incremental migrations with a legacy
-  ownership backfill, and cross-interface tests;
-- OpenAPI JSON and self-hosted Swagger UI at `/api/docs`;
-- a production image, Compose + Caddy stack, backup/restore scripts, and CI
-  examples;
-- desktop and mobile screenshots in `public/images/`;
-- 47 app tests and the book's prose, link, snapshot, and behavior checks.
+- 44 chapters in eight parts, from TypeScript basics through the MPA, accounts,
+  security, the JSON API, and production;
+- 7 start pages and 16 appendices;
+- 68 pages and about 22,900 prose words;
+- 63 quoted code blocks checked against 32 source snapshots;
+- two behavior snapshots and a concept-order check;
+- 47 reference-app tests, a 90% coverage gate, and a production stack with
+  container, Compose, migration, cluster, and backup checks.
 
-The chapters come next. The reference app comes first so the prose can be
-written against a working system.
+The release step is the GitHub Pages deploy. The site and app checks run locally
+and in the workflows in `.github/workflows/`.
 
 ## The site
 
@@ -59,8 +55,9 @@ $ bun run source-checkpoints # page snapshots are current
 $ bun run verify             # quoted code matches each page snapshot
 $ bun run concepts           # TypeScript and Bun terms introduced in order
 $ bun run checkpoints        # behavior snapshots: fail on previous, pass on own
-$ bun run check              # Astro check, lint, snapshots, verify, behavior, concepts, stats
+$ bun run check              # Astro check, lint, snapshots, verify, behavior, concepts, primer, stats
 $ bun run app:check          # format, types, tests, coverage, audit
+$ bun run primer:check       # Part 1 project types and tests
 $ bun run app:migrate-check  # apply migrations twice to a temp database
 $ bun run app:cluster-check # two Bun workers, one port, shared SQLite
 $ bun run app:write-bench   # local write throughput: 1 vs 2 processes

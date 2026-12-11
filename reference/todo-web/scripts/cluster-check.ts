@@ -100,10 +100,13 @@ try {
   await waitForServer();
   const base = `http://127.0.0.1:${port}`;
   const pids = new Set<string>();
-  for (let i = 0; i < 12; i++) {
-    const response = await request(base, '/health', { headers: { connection: 'close' } });
-    const pid = response.headers.get('x-worker-pid');
-    if (pid) pids.add(pid);
+  for (let attempt = 0; attempt < 60 && pids.size < 2; attempt++) {
+    for (let i = 0; i < 4; i++) {
+      const response = await request(base, '/health', { headers: { connection: 'close' } });
+      const pid = response.headers.get('x-worker-pid');
+      if (pid) pids.add(pid);
+    }
+    if (pids.size < 2) await Bun.sleep(100);
   }
   if (pids.size < 2) throw new Error(`expected two workers, saw ${pids.size}`);
 

@@ -75,6 +75,12 @@ $ bun run build
 
 $ bun run links
 All 5706 internal links resolve.
+
+$ curl -fsS -o /dev/null -w '%{http_code}\n' https://pratirupm.github.io/learn-ts-web/
+200
+
+$ gh run list --workflow=deploy.yml --limit 1
+completed success Deploy book main push
 ```
 
 ## Compatibility notes

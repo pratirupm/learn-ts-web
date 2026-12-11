@@ -46,7 +46,7 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: reference/todo-web
-          file: reference/todo-web/deploy/Containerfile
+          file: deploy/Containerfile
           push: true
           tags: ghcr.io/${{ github.repository_owner }}/todo-web:${{ github.ref_name }}
 ```

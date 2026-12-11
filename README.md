@@ -15,8 +15,8 @@ The book is written:
 - 44 chapters in eight parts, from TypeScript basics through the MPA, accounts,
   security, the JSON API, and production;
 - 7 start pages and 16 appendices;
-- 68 pages and about 22,900 prose words;
-- 63 quoted code blocks checked against 32 source snapshots;
+- 68 pages and about 23,000 prose words;
+- 64 quoted code blocks checked against 32 source snapshots;
 - two behavior snapshots and a concept-order check;
 - 47 reference-app tests, a 90% coverage gate, and a production stack with
   container, Compose, migration, cluster, and backup checks.

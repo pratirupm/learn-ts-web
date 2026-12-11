@@ -17,6 +17,17 @@ Zod, calls the same `TaskService`, and serializes the result.
 | schema | the shape and limits of a value |
 | content type | the media type of a request or response |
 
+## Add the tools
+
+```console
+$ bun add @hono/zod-openapi @hono/swagger-ui
+$ bun add --dev swagger-ui-dist
+```
+
+The first two packages provide the OpenAPI router and the docs middleware. The
+last one provides the local Swagger UI assets; copy them into `src/static/swagger`
+so the strict script policy can stay in place.
+
 ## The schemas
 
 The API has an input schema and an output schema. The output uses

@@ -124,6 +124,6 @@ $ git add src/web/components/layout.tsx src/web/components/error.tsx
 $ git commit -m "Render pages with Hono JSX"
 ```
 
-Next, Tailwind and the component tokens give the pages one visual language.
+Next, forms send data and redirects keep the browser in step.
 
-Next: [a server-rendered design system](/learn-ts-web/part-3/a-server-rendered-design-system/).
+Next: [forms and redirects](/learn-ts-web/part-3/forms-and-redirects/).

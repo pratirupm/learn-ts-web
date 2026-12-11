@@ -108,4 +108,4 @@ $ git commit -m "Serve the app with Bun.serve"
 
 Next, the server renders HTML from TypeScript components.
 
-Next: [HTML from TypeScript](/learn-ts-web/part-3/html-from-typescript/).
+Next: [a server-rendered design system](/learn-ts-web/part-3/a-server-rendered-design-system/).

@@ -139,8 +139,8 @@ export default defineConfig({
 					label: 'Part 3 — The MPA',
 					items: [
 						{ label: 'A server that answers', slug: 'part-3/a-server-that-answers' },
-						{ label: 'HTML from TypeScript', slug: 'part-3/html-from-typescript' },
 						{ label: 'A server-rendered design system', slug: 'part-3/a-server-rendered-design-system' },
+						{ label: 'HTML from TypeScript', slug: 'part-3/html-from-typescript' },
 						{ label: 'Forms and redirects', slug: 'part-3/forms-and-redirects' },
 						{ label: 'Errors become responses', slug: 'part-3/errors-become-responses' },
 					],

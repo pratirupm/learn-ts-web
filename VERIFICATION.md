@@ -65,13 +65,13 @@ restored database contains 1 task
 $ bun run check
 68 pages checked: 0 error(s), 0 warning(s).
 32 source snapshot(s), 0 problem(s).
-63 code block(s) checked: 0 problem(s).
+64 code block(s) checked: 0 problem(s).
 2 behavior snapshot(s), 0 failure(s).
 All concept occurrences are introduced by their page (11 pages).
-68 pages, 22866 prose words, 0 outside 300–2,000.
+68 pages, 23018 prose words, 0 outside 300–2,000.
 
 $ bun run build
-69 page(s) built in 1.49s
+69 page(s) built in 1.48s
 
 $ bun run links
 All 5706 internal links resolve.

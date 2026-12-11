@@ -23,6 +23,7 @@ behavior lives.
 ```console
 $ bun init --yes todo-web
 $ cd todo-web
+$ mkdir -p src/db tests
 $ bun add hono @hono/bun drizzle-orm zod
 $ bun add --dev drizzle-kit @types/bun typescript @biomejs/biome
 ```
@@ -30,10 +31,52 @@ $ bun add --dev drizzle-kit @types/bun typescript @biomejs/biome
 The project keeps its server code in `src/`, its database tests in `tests/`, and
 its generated SQL in `drizzle/`. The lockfile records the exact versions.
 
+Add the database config:
+
+```ts title="drizzle.config.ts"
+import { defineConfig } from 'drizzle-kit';
+
+export default defineConfig({
+  out: './drizzle',
+  schema: './src/db/schema.ts',
+  dialect: 'sqlite',
+  dbCredentials: { url: './todos.db' },
+});
+```
+
+The config names the schema, the migration folder, and the local database. Add
+the scripts that the rest of the book calls:
+
+```json title="package.json"
+{
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "bun src/db/migrate.ts",
+    "test": "bun test"
+  }
+}
+```
+
+`bun run db:generate` writes SQL from the schema; `bun run db:migrate` applies
+it. The migration runner is a small file under `src/db/`.
+
 ## The first migration
 
 The schema starts with a task table. Drizzle Kit reads `src/db/schema.ts` and
-writes SQL. The first migration creates the table:
+writes SQL. The first version of the table is small:
+
+```ts title="src/db/schema.ts"
+export const tasks = sqliteTable('tasks', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  title: text('title').notNull(),
+  category: text('category').notNull().default(''),
+  done: integer('done', { mode: 'boolean' }).notNull().default(false),
+  createdAt: integer('created_at').notNull(),
+});
+```
+
+The imports come from `drizzle-orm/sqlite-core`. Later pages add the owner,
+sessions, and tokens with migrations. The first migration creates the table:
 
 ```sql
 CREATE TABLE `tasks` (
@@ -53,8 +96,26 @@ $ bun run db:migrate
 Migrations applied to ./todos.db
 ```
 
-The migration runner records the applied SQL in `__drizzle_migrations`. Running
-the command again does nothing; the history is the source of truth.
+The runner opens the database, applies the pending files, and closes it:
+
+<!-- verify: src/db/migrate.ts -->
+```ts title="src/db/migrate.ts"
+import { migrate } from 'drizzle-orm/bun-sqlite/migrator';
+import { loadSettings } from '../config';
+import { AppDatabase } from './index';
+
+const settings = loadSettings();
+const database = new AppDatabase(settings.databasePath);
+try {
+  migrate(database.db, { migrationsFolder: './drizzle' });
+  console.log(`Migrations applied to ${settings.databasePath}`);
+} finally {
+  database.close();
+}
+```
+
+The runner records the applied SQL in `__drizzle_migrations`. Running the
+command again does nothing; the history is the source of truth.
 
 ## The database wrapper
 

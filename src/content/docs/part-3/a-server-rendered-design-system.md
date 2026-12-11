@@ -18,6 +18,19 @@ pieces. There is no React and no Radix runtime.
 | vendored | copied into the project instead of imported at runtime |
 | CSS build | the step that turns the source CSS into one static file |
 
+## Add the tools
+
+```console
+$ bun add --dev tailwindcss @tailwindcss/cli
+$ bun add class-variance-authority cn tw-animate-css
+$ bunx shadcnui-hono-jsx init --preset b0
+$ bunx shadcnui-hono-jsx add button card input label alert badge table separator checkbox
+```
+
+The preset writes the theme and the components into the project. The components
+are source files, not a runtime package. The command needs network access for the
+preset.
+
 ## The stylesheet
 
 The source imports Tailwind, imports the preset theme, tells Tailwind where the
@@ -100,6 +113,6 @@ $ git add src/styles/app.css components/ui styles/shadcn
 $ git commit -m "Add the Tailwind design system"
 ```
 
-Next, forms send data and redirects keep the browser in step.
+Next, the same JSX renders a complete page.
 
-Next: [forms and redirects](/learn-ts-web/part-3/forms-and-redirects/).
+Next: [HTML from TypeScript](/learn-ts-web/part-3/html-from-typescript/).

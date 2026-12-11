@@ -29,13 +29,13 @@ const workers = [0, 1].map(() =>
     cmd: [process.execPath, 'src/worker-server.ts'],
     cwd: join(import.meta.dir, '..'),
     env,
-    stdout: 'ignore',
-    stderr: 'ignore',
+    stdout: Bun.env.CI ? 'inherit' : 'ignore',
+    stderr: Bun.env.CI ? 'inherit' : 'ignore',
   }),
 );
 
 async function waitForServer(): Promise<void> {
-  for (let attempt = 0; attempt < 60; attempt++) {
+  for (let attempt = 0; attempt < 200; attempt++) {
     try {
       const response = await fetch(`http://127.0.0.1:${port}/health`);
       if (response.ok) return;

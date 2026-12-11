@@ -81,3 +81,77 @@ test('one user cannot toggle or delete another user’s task', async () => {
     await other.cleanup();
   }
 });
+
+test('edit and delete pages update and confirm the task', async () => {
+  await signupAndLogin(context);
+  const createToken = await context.client.csrf('/tasks');
+  await context.client.postForm('/tasks', {
+    title: 'Buy milk',
+    category: 'errand',
+    csrf_token: createToken,
+  });
+  const taskId = (context.db.sqlite.query('select id from tasks').get() as { id: number }).id;
+
+  const editPage = await context.client.get(`/tasks/${taskId}/edit`);
+  expect(editPage.status).toBe(200);
+  const editHtml = await editPage.text();
+  expect(editHtml).toContain('Edit task');
+  expect(editHtml).toContain('Buy milk');
+
+  const editToken = /name="csrf_token" value="([^"]+)"/.exec(editHtml)?.[1] as string;
+  const updated = await context.client.postForm(`/tasks/${taskId}`, {
+    title: 'Buy oat milk',
+    category: 'shop',
+    csrf_token: editToken,
+  });
+  expect(updated.status).toBe(303);
+  const list = await (await context.client.get('/tasks')).text();
+  expect(list).toContain('Buy oat milk');
+  expect(list).toContain('shop');
+
+  const invalidToken = await context.client.csrf(`/tasks/${taskId}/edit`);
+  const invalid = await context.client.postForm(`/tasks/${taskId}`, {
+    title: '   ',
+    category: 'shop',
+    csrf_token: invalidToken,
+  });
+  expect(invalid.status).toBe(422);
+  expect(await invalid.text()).toContain('Task cannot be empty.');
+
+  const deletePage = await context.client.get(`/tasks/${taskId}/delete`);
+  expect(deletePage.status).toBe(200);
+  const deleteHtml = await deletePage.text();
+  expect(deleteHtml).toContain('Delete task');
+  expect(deleteHtml).toContain('Buy oat milk');
+  const deleteToken = /name="csrf_token" value="([^"]+)"/.exec(deleteHtml)?.[1] as string;
+  const deleted = await context.client.postForm(`/tasks/${taskId}/delete`, {
+    csrf_token: deleteToken,
+  });
+  expect(deleted.status).toBe(303);
+  expect(await (await context.client.get('/tasks')).text()).not.toContain('Buy oat milk');
+});
+
+test('another user cannot open or change a task page', async () => {
+  await signupAndLogin(context, 'ada@example.com', 'correct horse battery staple');
+  const token = await context.client.csrf('/tasks');
+  await context.client.postForm('/tasks', { title: 'Ada task', csrf_token: token });
+  const taskId = (context.db.sqlite.query('select id from tasks').get() as { id: number }).id;
+
+  const other = await createTestContext();
+  try {
+    await signupAndLogin(other, 'grace@example.com', 'correct horse battery staple');
+    expect((await other.client.get(`/tasks/${taskId}/edit`)).status).toBe(404);
+    expect((await other.client.get(`/tasks/${taskId}/delete`)).status).toBe(404);
+    const otherToken = await other.client.csrf('/tasks');
+    expect(
+      (
+        await other.client.postForm(`/tasks/${taskId}`, {
+          title: 'Stolen',
+          csrf_token: otherToken,
+        })
+      ).status,
+    ).toBe(404);
+  } finally {
+    await other.cleanup();
+  }
+});

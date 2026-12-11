@@ -7,7 +7,7 @@ import { apiTokenInputSchema, parseTaskFilter, validationErrors } from '../domai
 import { csrfValid } from '../security/request';
 import { ForgotPage, LoginPage, MessagePage, ResetPage, SignupPage } from './components/auth';
 import { ErrorPage } from './components/error';
-import { TasksPage } from './components/tasks';
+import { DeleteTaskPage, EditTaskPage, TasksPage } from './components/tasks';
 import { TokensPage } from './components/tokens';
 
 const router = new Hono<AppEnv>();
@@ -42,7 +42,7 @@ function clearSessionCookie(c: Context<AppEnv>): void {
 }
 
 function safeNext(value: string | undefined): string {
-  if (value && value.startsWith('/') && !value.startsWith('//')) return value;
+  if (value?.startsWith('/') && !value.startsWith('//')) return value;
   return '/tasks';
 }
 
@@ -282,6 +282,70 @@ router.post('/tasks', async (c) => {
     throw error;
   }
   return c.redirect('/tasks', 303);
+});
+
+router.get('/tasks/:id/edit', (c) => {
+  const user = requireUser(c);
+  if (user instanceof Response) return user;
+  const taskId = Number(c.req.param('id'));
+  try {
+    const task = c.get('services').tasks.get(user.id, taskId);
+    return c.render(<EditTaskPage task={task} csrfToken={c.get('csrfToken')} />, {
+      title: 'Edit task',
+    });
+  } catch (error) {
+    if (error instanceof NotFound) return renderError(c, 404, error.message);
+    throw error;
+  }
+});
+
+router.post('/tasks/:id', async (c) => {
+  const user = requireUser(c);
+  if (user instanceof Response) return user;
+  const form = await readForm(c);
+  if (!csrfValid(c, stringField(form, 'csrf_token'))) {
+    return renderError(c, 403, 'The form expired or was tampered with. Reload and try again.');
+  }
+  const taskId = Number(c.req.param('id'));
+  const title = stringField(form, 'title');
+  const category = stringField(form, 'category');
+  try {
+    c.get('services').tasks.update(user.id, taskId, { title, category });
+  } catch (error) {
+    if (error instanceof InvalidInput) {
+      const task = c.get('services').tasks.get(user.id, taskId);
+      const message = error.errors.title ?? error.errors.category ?? error.message;
+      c.status(422);
+      return c.render(
+        <EditTaskPage
+          task={task}
+          csrfToken={c.get('csrfToken')}
+          error={message}
+          draftTitle={title}
+          draftCategory={category}
+        />,
+        { title: 'Edit task' },
+      );
+    }
+    if (error instanceof NotFound) return renderError(c, 404, error.message);
+    throw error;
+  }
+  return c.redirect('/tasks', 303);
+});
+
+router.get('/tasks/:id/delete', (c) => {
+  const user = requireUser(c);
+  if (user instanceof Response) return user;
+  const taskId = Number(c.req.param('id'));
+  try {
+    const task = c.get('services').tasks.get(user.id, taskId);
+    return c.render(<DeleteTaskPage task={task} csrfToken={c.get('csrfToken')} />, {
+      title: 'Delete task',
+    });
+  } catch (error) {
+    if (error instanceof NotFound) return renderError(c, 404, error.message);
+    throw error;
+  }
 });
 
 router.post('/tasks/:id/toggle', async (c) => {

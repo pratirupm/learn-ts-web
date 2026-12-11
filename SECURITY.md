@@ -43,6 +43,9 @@ controls, rebuilt for Bun.
   `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and HSTS in
   production. No inline scripts or styles. Scripts are external files under
   `/static/`.
+- **API docs:** Swagger UI is self-hosted under `/static/swagger`. Its docs page
+  has a scoped CSP that allows inline style for the UI but still requires local
+  scripts.
 - **SQL:** Drizzle bound values. No string-built SQL.
 - **Static files:** Hono's `serveStatic` from `@hono/bun`; no hand-written path
   joins for user input.

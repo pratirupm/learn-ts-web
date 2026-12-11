@@ -1,0 +1,37 @@
+# syntax=docker/dockerfile:1
+FROM docker.io/oven/bun:1.4.5-slim AS builder
+
+WORKDIR /app
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
+
+COPY src ./src
+COPY components ./components
+COPY styles ./styles
+RUN bun run css:build
+
+FROM docker.io/oven/bun:1.4.5-slim AS runtime
+
+WORKDIR /app
+ENV APP_ENV=production \
+    PORT=8000 \
+    DATABASE_PATH=/data/todos.db \
+    LOG_FORMAT=json \
+    SECURE_COOKIES=true \
+    TRUST_PROXY=true
+
+COPY package.json bun.lock tsconfig.json ./
+RUN bun install --frozen-lockfile --production
+
+COPY --from=builder /app/src ./src
+COPY --from=builder /app/components ./components
+COPY drizzle ./drizzle
+
+RUN mkdir -p /data && chown -R bun:bun /app /data
+USER bun
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD ["bun", "-e", "const r = await fetch('http://127.0.0.1:8000/health'); if (!r.ok) process.exit(1)"]
+
+CMD ["bun", "src/main.ts"]

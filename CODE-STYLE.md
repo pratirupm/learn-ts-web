@@ -20,7 +20,8 @@ The reference app is one Bun project. Keep the layers visible.
 ## Layout
 
 - `src/web/routes.tsx` and `src/web/components/` are the MPA.
-- `src/api/routes.ts` is the JSON API.
+- `src/api/routes.ts` is the JSON API; `src/api/schemas.ts` holds the Zod
+  contracts used by the routes and OpenAPI document.
 - `src/services/` is the shared business logic. No Hono `Context` imports in
   services.
 - `src/db/queries/` is the Drizzle query layer. No SQL or Drizzle calls in

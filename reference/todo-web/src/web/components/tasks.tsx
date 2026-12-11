@@ -6,6 +6,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '../../../components/ui/card';
@@ -55,12 +56,14 @@ const TaskRow: FC<{ task: Task; csrfToken: string }> = ({ task, csrfToken }) => 
         </div>
       </div>
     </div>
-    <form method="post" action={`/tasks/${task.id}/delete`}>
-      <input type="hidden" name="csrf_token" value={csrfToken} />
-      <Button type="submit" variant="ghost" size="sm">
+    <div class="flex items-center gap-1">
+      <a href={`/tasks/${task.id}/edit`} class={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+        Edit
+      </a>
+      <a href={`/tasks/${task.id}/delete`} class={buttonVariants({ variant: 'ghost', size: 'sm' })}>
         Delete
-      </Button>
-    </form>
+      </a>
+    </div>
   </li>
 );
 
@@ -154,4 +157,115 @@ export const TasksPage: FC<TasksPageProps> = ({
       </CardContent>
     </Card>
   </div>
+);
+
+type TaskFormProps = {
+  action: string;
+  title: string;
+  heading: string;
+  description: string;
+  csrfToken: string;
+  error?: string;
+  draftTitle?: string;
+  draftCategory?: string;
+  submitLabel: string;
+};
+
+const TaskFormPage: FC<TaskFormProps> = ({
+  action,
+  title,
+  heading,
+  description,
+  csrfToken,
+  error,
+  draftTitle = '',
+  draftCategory = '',
+  submitLabel,
+}) => (
+  <Card class="mx-auto max-w-xl">
+    <CardHeader>
+      <CardTitle>{heading}</CardTitle>
+      <CardDescription>{description}</CardDescription>
+    </CardHeader>
+    <CardContent class="flex flex-col gap-4">
+      {error ? (
+        <Alert variant="destructive">
+          <AlertTitle>Check the task</AlertTitle>
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      ) : null}
+      <form method="post" action={action} class="flex flex-col gap-4">
+        <input type="hidden" name="csrf_token" value={csrfToken} />
+        <div class="flex flex-col gap-2">
+          <Label for="title">Task</Label>
+          <Input id="title" name="title" value={draftTitle} maxlength={200} required />
+        </div>
+        <div class="flex flex-col gap-2">
+          <Label for="category">Category</Label>
+          <Input id="category" name="category" value={draftCategory} maxlength={50} />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <Button type="submit">{submitLabel}</Button>
+          <a href="/tasks" class={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+            Cancel
+          </a>
+        </div>
+      </form>
+    </CardContent>
+    <CardFooter class="text-xs text-muted-foreground">{title}</CardFooter>
+  </Card>
+);
+
+type EditTaskPageProps = {
+  task: Task;
+  csrfToken: string;
+  error?: string;
+  draftTitle?: string;
+  draftCategory?: string;
+};
+
+export const EditTaskPage: FC<EditTaskPageProps> = ({
+  task,
+  csrfToken,
+  error,
+  draftTitle = task.title,
+  draftCategory = task.category,
+}) => (
+  <TaskFormPage
+    action={`/tasks/${task.id}`}
+    title={`Task ${task.id}`}
+    heading="Edit task"
+    description="Change the title or category, then save."
+    csrfToken={csrfToken}
+    error={error}
+    draftTitle={draftTitle}
+    draftCategory={draftCategory}
+    submitLabel="Save task"
+  />
+);
+
+type DeleteTaskPageProps = {
+  task: Task;
+  csrfToken: string;
+};
+
+export const DeleteTaskPage: FC<DeleteTaskPageProps> = ({ task, csrfToken }) => (
+  <Card class="mx-auto max-w-xl">
+    <CardHeader>
+      <CardTitle>Delete task</CardTitle>
+      <CardDescription>This removes the task for good.</CardDescription>
+    </CardHeader>
+    <CardContent class="flex flex-col gap-4">
+      <p class="rounded-lg border border-border bg-muted/40 p-3 text-sm">{task.title}</p>
+      <form method="post" action={`/tasks/${task.id}/delete`} class="flex flex-wrap gap-2">
+        <input type="hidden" name="csrf_token" value={csrfToken} />
+        <Button type="submit" variant="destructive">
+          Delete task
+        </Button>
+        <a href="/tasks" class={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+          Cancel
+        </a>
+      </form>
+    </CardContent>
+  </Card>
 );

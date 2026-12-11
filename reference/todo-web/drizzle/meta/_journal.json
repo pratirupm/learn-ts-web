@@ -5,8 +5,50 @@
     {
       "idx": 0,
       "version": "6",
-      "when": 1796930778612,
-      "tag": "0000_yellow_blue_marvel",
+      "when": 1796973722590,
+      "tag": "0000_tasks",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796973728504,
+      "tag": "0001_users-and-owner",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796973733527,
+      "tag": "0002_owner-not-null",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796973739907,
+      "tag": "0003_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796973745398,
+      "tag": "0004_password-resets",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796973749956,
+      "tag": "0005_api-tokens",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796973755629,
+      "tag": "0006_indexes",
       "breakpoints": true
     }
   ]

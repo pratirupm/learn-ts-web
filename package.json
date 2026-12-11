@@ -20,7 +20,13 @@
     "check": "astro check && bun run lint && bun run source-checkpoints && bun run verify && bun run checkpoints && bun run concepts && bun run stats --strict",
     "app:check": "cd reference/todo-web && bun install --frozen-lockfile && bun run check",
     "app:migrate-check": "bun reference/todo-web/scripts/migrate-check.ts",
-    "app:cluster-check": "bun reference/todo-web/scripts/cluster-check.ts"
+    "app:cluster-check": "bun reference/todo-web/scripts/cluster-check.ts",
+    "app:image": "cd reference/todo-web && podman build --format docker -f deploy/Containerfile -t localhost/todo-web:test .",
+    "app:compose": "cd reference/todo-web/deploy && podman-compose -f compose.yaml up -d",
+    "app:container-check": "bash scripts/app-container-check.sh",
+    "app:compose-check": "bash scripts/app-compose-check.sh",
+    "app:backup-check": "bash scripts/app-backup-check.sh",
+    "app:write-bench": "bun reference/todo-web/scripts/write-bench.ts"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.1",

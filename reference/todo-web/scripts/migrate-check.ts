@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { migrate } from 'drizzle-orm/bun-sqlite/migrator';
@@ -43,8 +43,35 @@ try {
     }
   ).count;
   if (firstCount !== secondCount) throw new Error('migrations are not idempotent');
+
+  const legacyPath = join(dir, 'legacy.db');
+  const legacy = new AppDatabase(legacyPath);
+  try {
+    const sql = (name: string) => readFile(join(migrationsFolder, name), 'utf8');
+    legacy.sqlite.exec(await sql('0000_tasks.sql'));
+    legacy.sqlite.exec(await sql('0001_users-and-owner.sql'));
+    legacy.sqlite
+      .query(
+        "insert into tasks (title, category, done, created_at) values ('Legacy task', '', 0, 0)",
+      )
+      .run();
+    legacy.sqlite.exec(await sql('0002_owner-not-null.sql'));
+    const owned = legacy.sqlite
+      .query('select tasks.title, users.email from tasks join users on users.id = tasks.user_id')
+      .get() as { title: string; email: string } | null;
+    if (owned?.title !== 'Legacy task' || owned.email !== 'legacy@localhost') {
+      throw new Error('legacy ownership backfill failed');
+    }
+    legacy.sqlite.exec(await sql('0003_sessions.sql'));
+    legacy.sqlite.exec(await sql('0004_password-resets.sql'));
+    legacy.sqlite.exec(await sql('0005_api-tokens.sql'));
+    legacy.sqlite.exec(await sql('0006_indexes.sql'));
+  } finally {
+    legacy.close();
+  }
+
   console.log(
-    `migrations ok: ${tables.length} tables, ${indexes.length} indexes, ${firstCount} applied`,
+    `migrations ok: ${tables.length} tables, ${indexes.length} indexes, ${firstCount} applied, legacy ownership backfilled`,
   );
 } finally {
   database.close();

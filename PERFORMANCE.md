@@ -3,7 +3,7 @@
 The app is small. The numbers below are measurements from the pinned toolchain,
 not guesses.
 
-## Measured in Milestone 1
+## Measured in Milestones 1 and 2
 
 - **Two Bun processes, one port.** On Linux, `reusePort: true` let two Bun
   processes listen on port 3210. Eight new `curl` connections to `/health` split
@@ -14,7 +14,11 @@ not guesses.
 - **Worker export.** A Bun worker compressed 10,000 tasks: 752,789 JSON bytes
   became 51,184 gzip bytes. The worker received data from the main thread and
   did not open the database.
-- **App tests.** 41 tests finished in about 0.5 seconds on the development
+- **Write benchmark.** 200 creates at concurrency 20: 1 process sustained about
+  2,099 requests per second; 2 processes about 2,617 requests per second. The
+  run wrote 400 tasks and both processes used the same SQLite file. This is a
+  local measurement, not a promise; the single writer still serializes commits.
+- **App tests.** 47 tests finished in about 0.7 seconds on the development
   machine.
 - **Book build.** The three-page shell built in about 1.2 seconds.
 

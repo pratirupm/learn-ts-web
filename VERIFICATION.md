@@ -14,23 +14,26 @@ versions live in the two lockfiles.
 | Zod | 4.6.7 |
 | Drizzle ORM | 0.45.4 |
 | Drizzle Kit | 0.31.11 |
+| `@hono/zod-openapi` | 1.6.4 |
+| `@hono/swagger-ui` | 0.6.3 |
+| `swagger-ui-dist` | 5.36.0 (self-hosted assets) |
 | Tailwind CSS / CLI | 4.3.5 |
 | Biome | 2.6.10 |
 | shadcnui-hono-jsx | 0.1.0 (vendored source) |
 | Astro | 7.5.0 |
 | Starlight | 0.43.2 |
 
-## Milestone 1 results
+## Milestone 2 results
 
 ```console
 $ bun run app:check
-41 pass
+47 pass
 0 fail
-Coverage gate: 91.15% functions, 95.98% lines.
-No vulnerabilities found (checked 127 packages, 1 ignored)
+Coverage gate: 92.07% functions, 96.7% lines.
+No vulnerabilities found (checked 135 packages, 1 ignored)
 
 $ bun run app:migrate-check
-migrations ok: 6 tables, 5 indexes, 1 applied
+migrations ok: 6 tables, 5 indexes, 7 applied, legacy ownership backfilled
 
 $ cd reference/todo-web && bun scripts/worker-export-check.ts
 worker export ok: 10000 tasks, 752789 JSON bytes, 51184 gzip bytes
@@ -38,19 +41,36 @@ worker export ok: 10000 tasks, 752789 JSON bytes, 51184 gzip bytes
 $ bun run app:cluster-check
 cluster ok: two worker pids, shared SQLite task visible
 
+$ bun run app:write-bench
+write benchmark: 200 creates, concurrency 20
+1 process: 2099 req/s (1 worker)
+2 processes: 2617 req/s (2 workers)
+tasks after both runs: 400
+
+$ bun run app:container-check
+container health: ok
+
+$ bun run app:compose-check
+compose health: ok
+caddy reset log: redacted
+
+$ bun run app:backup-check
+backup contains 1 task
+restored database contains 1 task
+
 $ bun run check
 3 pages checked: 0 error(s), 0 warning(s).
-0 source snapshot(s), 0 problem(s).
-0 code block(s) checked: 0 problem(s).
+1 source snapshot(s), 0 problem(s).
+1 code block(s) checked: 0 problem(s).
 1 behavior snapshot(s), 0 failure(s).
 All concept occurrences are introduced by their page (11 pages).
-3 pages, 1137 prose words, 0 outside 300–2,000.
+3 pages, 1248 prose words, 0 outside 300–2,000.
 
 $ bun run build
-4 page(s) built in 1.28s
+4 page(s) built in 1.20s
 
 $ bun run links
-All 64 internal links resolve.
+All 70 internal links resolve.
 ```
 
 ## Compatibility notes
@@ -62,10 +82,11 @@ All 64 internal links resolve.
 - `shadcnui-hono-jsx` is an unofficial, experimental port. The generated
   components are vendored under `reference/todo-web/components/ui/`, pinned in
   the app lockfile, and covered by the MIT notice in the app.
+- Swagger UI is served from local `swagger-ui-dist` assets under
+  `src/static/swagger/`. The docs page uses a scoped CSP that allows inline
+  style for the UI but still requires local scripts.
 - The audit ignores a moderate esbuild advisory in Drizzle Kit's development
   dependency. See `SECURITY.md`; it is not in the runtime image.
-- Starlight prints a warning when `src/content/i18n/` is absent. It does not
-  affect the build or the checks.
 - The font preload URLs are public assets under the Astro base. Vite prints a
   build-time warning; the files are copied to `dist/learn-ts-web/fonts/` and
   resolve at runtime.

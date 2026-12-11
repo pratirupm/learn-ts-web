@@ -1,0 +1,19 @@
+localhost {
+	tls internal
+	encode zstd gzip
+	reverse_proxy app:8000
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "same-origin"
+		-Server
+	}
+
+	log {
+		output stdout
+		format filter {
+			request>uri regexp "^/reset-password/[^?]+" "/reset-password/[redacted]"
+		}
+	}
+}

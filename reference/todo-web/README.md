@@ -8,7 +8,8 @@ $ bun run db:migrate
 $ bun run dev
 ```
 
-The MPA runs at <http://127.0.0.1:3000/>. The health route is `/health`.
+The MPA runs at <http://127.0.0.1:3000/>. The API docs are at
+<http://127.0.0.1:3000/api/docs>. The health route is `/health`.
 
 ## Checks
 
@@ -20,6 +21,8 @@ $ bun run db:migrate  # apply migrations
 $ bun scripts/migrate-check.ts
 $ bun scripts/worker-export-check.ts
 $ bun scripts/cluster-check.ts
+$ bun scripts/write-bench.ts
+$ bun scripts/backup-check.ts
 ```
 
 ## Shape
@@ -28,6 +31,7 @@ $ bun scripts/cluster-check.ts
 - `src/api/` — the bearer-token JSON API.
 - `src/services/` — task, account, session, and token rules.
 - `src/db/` — SQLite connection, Drizzle schema, queries, migrations.
+- `deploy/` — Containerfile, Compose, Caddy, backup/restore, systemd, CI examples.
 - `src/security/` — CSRF, headers, rate limits, token hashing.
 - `components/ui/` — vendored shadcn-style Hono JSX components.
 - `styles/shadcn/` — the preset theme and Tailwind layer.

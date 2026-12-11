@@ -1,0 +1,1 @@
+CREATE INDEX `tasks_user_id_done` ON `tasks` (`user_id`,`done`);

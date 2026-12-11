@@ -74,6 +74,20 @@ app for a cold copy. Verify a restore on a copy before trusting a backup.
 
 ## Deploy
 
-The container, Caddy, GitHub Actions, and backup scripts arrive with the
-production part of the book. The app's `/health` route and JSON logs are already
-shaped for that deployment.
+The deploy files live in `reference/todo-web/deploy/`.
+
+```console
+$ bun run app:container-check  # build, migrate, run, health
+$ bun run app:compose-check    # app + Caddy, HTTPS health, redacted reset log
+$ bun run app:backup-check     # back up and inspect a task
+```
+
+The image runs as the unprivileged `bun` user. The one-off backup container runs
+as root only so it can write a host backup directory. The app's `/health` route
+and JSON logs are shaped for Caddy and container health checks.
+
+## API docs
+
+`/api/openapi.json` is the generated OpenAPI document. `/api/docs` serves
+self-hosted Swagger UI assets. The docs page has a scoped CSP that allows the
+Swagger UI bundle to use inline style but still requires local scripts.

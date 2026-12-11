@@ -149,3 +149,44 @@ test('the API returns 404 and 422 for missing and invalid tasks', async () => {
   });
   expect(deleteMissing.status).toBe(404);
 });
+
+test('the OpenAPI document describes the tasks API and bearer scheme', async () => {
+  const response = await context.client.get('/api/openapi.json');
+  expect(response.status).toBe(200);
+  const doc = (await response.json()) as {
+    info: { title: string };
+    paths: Record<string, unknown>;
+    servers: Array<{ url: string }>;
+    components: { securitySchemes: { Bearer: { type: string; scheme: string } } };
+  };
+  expect(doc.info.title).toBe('Todo API');
+  expect(doc.servers).toEqual([{ url: '/api' }]);
+  expect(Object.keys(doc.paths)).toContain('/v1/tasks');
+  expect(Object.keys(doc.paths)).toContain('/v1/tasks/{id}');
+  expect(doc.components.securitySchemes.Bearer).toEqual({ type: 'http', scheme: 'bearer' });
+});
+
+test('the Swagger UI docs page loads self-hosted assets under the strict CSP', async () => {
+  const response = await context.client.get('/api/docs');
+  expect(response.status).toBe(200);
+  const html = await response.text();
+  expect(html).toContain('/static/swagger/swagger-ui-dist/swagger-ui-bundle.js');
+  expect(html).toContain('/static/swagger/swagger-ui-dist/swagger-ui.css');
+  expect(html).toContain('/static/swagger-init.js');
+  expect(html).not.toContain('window.onload');
+  expect(response.headers.get('content-security-policy')).toContain("script-src 'self'");
+  expect(response.headers.get('content-security-policy')).toContain("'unsafe-inline'");
+
+  const css = await context.client.get('/static/swagger/swagger-ui-dist/swagger-ui.css');
+  expect(css.status).toBe(200);
+  expect(css.headers.get('content-type')).toContain('text/css');
+});
+
+test('an invalid API body is a 422 with the error envelope', async () => {
+  const raw = await createToken(true);
+  const response = await context.client.postJson('/api/v1/tasks', { title: '' }, raw);
+  expect(response.status).toBe(422);
+  const body = (await response.json()) as { error: { code: string; message: string } };
+  expect(body.error.code).toBe('invalid_input');
+  expect(body.error.message).toBeTruthy();
+});

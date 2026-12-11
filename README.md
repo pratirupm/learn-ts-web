@@ -4,7 +4,8 @@ One Bun todo app, built one failing test at a time. It starts as a single-user
 list and grows into an authenticated app with a server-rendered MPA, a
 bearer-token JSON API, database migrations, and a production deployment.
 
-The book is live at <https://pratirupm.github.io/learn-ts-web/>. It is
+The book is live at <https://pratirupm.github.io/learn-ts-web/>. The reference
+app image is published at `ghcr.io/pratirupm/learn-ts-web:v0.1.2`. The book is
 44 chapters in eight parts: TypeScript from zero, the app core, the
 MPA, the full todo loop, accounts, security, the API, and production.
 
@@ -93,6 +94,7 @@ public/                     small progressive scripts, favicon, screenshots
 scripts/                    prose lint, stats, links, verify, concepts, snapshots, behavior
 reference/todo-web/         the one tested app: MPA, API, migrations, tests
 reference/todo-web/deploy/  production image, Compose, Caddy, backups, CI examples
+reference/first-typescript/ the Part 1 scratch project and its tests
 reference/checkpoints/      behavior snapshots and per-page source snapshots
 .github/workflows/          book deploy and reference-app checks
 STYLE.md                    house style for every page

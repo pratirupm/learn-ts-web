@@ -81,6 +81,11 @@ $ curl -fsS -o /dev/null -w '%{http_code}\n' https://pratirupm.github.io/learn-t
 
 $ gh run list --workflow=deploy.yml --limit 1
 completed success Deploy book main push
+
+$ gh run list --workflow=app-image.yml --limit 1
+completed success App image v0.1.2 push
+ghcr.io/pratirupm/learn-ts-web:v0.1.2
+digest sha256:5c4746c0ed8654f20b559f5e80affca0c25e46a5129a6decf504849b14acf1f9
 ```
 
 ## Compatibility notes
